@@ -35,6 +35,25 @@ After copying, Cursor discovers skills by the `name` field in each `SKILL.md` fr
 - **Atlassian MCP** (or equivalent) if the agent should read Jira from the ticket URL.
 - **AIO API token** per person: Jira → **AIO Tests** → gear → **My Settings** → **API Token**. Never commit tokens; do not paste them into this repository.
 
+## AIO API token (one-time, stays on your machine)
+
+Cursor’s shell may show `AIO_TOKEN` as **set but empty**. This repo expects a **non-empty** token in a gitignored file:
+
+1. `cp .env.example .env`
+2. Edit `.env` and set `AIO_TOKEN=` to your **raw** token (the same string you would put after `AioAuth ` in the `Authorization` header).
+
+Scripts like `scripts/loka_deidentified_cases.py` load from `.env` automatically. **Do not commit `.env`.** The agent is instructed not to ask for tokens in chat when working in this repo.
+
+## LOKA — Deidentified Referrals (LOKA-629 / LOKA-725)
+
+After `.env` is filled, from the repo root:
+
+```bash
+python3 scripts/loka_deidentified_cases.py
+```
+
+This selects the **Deidentified Referrals report** folder on **LOKA**, searches for overlapping AIO cases, **links** Jira requirement IDs, and creates **at most two** net-new BDD cases when gaps are detected.
+
 ## Updating from upstream
 
 If this repo is the source of truth for your team, pull `main` and recopy the `SKILL.md` files into `.cursor/skills/` in downstream repos, or add this repo as a submodule and copy paths accordingly.
