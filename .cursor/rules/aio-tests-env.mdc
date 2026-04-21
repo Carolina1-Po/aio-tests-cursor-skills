@@ -1,12 +1,10 @@
 ---
-description: Loads AIO API credentials from repo .env without pasting tokens in chat.
+description: AIO API tokens are personal; never store them in this shared repo.
 alwaysApply: true
 ---
 
-# AIO Tests token (this repository)
+# AIO Tests credentials
 
-For any script or command that calls `tcms.aiojiraapps.com`:
-
-1. Read `AIO_TOKEN` from **`.env`** at the repo root (`aio-tests-cursor-skills/.env`). The file is gitignored; copy from `.env.example` if needed.
-2. Do **not** ask the user to paste API tokens in chat. If the token is missing or empty, point them to `.env` only.
-3. Header format: `Authorization: AioAuth <AIO_TOKEN>` (token is the raw value, no `AioAuth` prefix inside `.env`).
+- This repository is **shared on GitHub**. Do **not** add personal API tokens here (no committed `.env`, no tokens in rules or docs).
+- Each developer uses their **own** AIO token. Scripts should read **`AIO_TOKEN` from the environment** or from a **user-local file** `~/.aio_token` (single line, `chmod 600`), never checked into git.
+- To run AIO automation, the executing user must have a valid token on **their** machine only.

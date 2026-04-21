@@ -3,7 +3,9 @@
 LOKA: find Deidentified Referrals report folder, search existing cases, link Jira requirements,
 create net-new BDD cases for LOKA-725 / LOKA-629 when gaps exist.
 
-Reads AIO_TOKEN from environment (non-empty) or from repo-root .env (AIO_TOKEN=...).
+Reads AIO_TOKEN from the environment, or from a **user-only** file on this machine:
+``~/.aio_token`` (single line, raw token). Never commit tokens; do not put personal
+tokens in this shared repository.
 """
 from __future__ import annotations
 
@@ -14,8 +16,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://tcms.aiojiraapps.com/aio-tcms/api/v1/project/LOKA"
+USER_TOKEN_FILE = Path.home() / ".aio_token"
 
 JIRA_LOKA_629 = "63636"  # LOKA-629
 JIRA_LOKA_725 = "64703"  # LOKA-725
@@ -25,19 +27,15 @@ def load_token() -> str:
     t = (os.environ.get("AIO_TOKEN") or "").strip()
     if t:
         return t
-    env_path = REPO_ROOT / ".env"
-    if env_path.is_file():
-        for line in env_path.read_text().splitlines():
-            line = line.strip()
-            if not line or line.startswith("#"):
-                continue
-            if line.startswith("AIO_TOKEN="):
-                val = line.split("=", 1)[1].strip().strip('"').strip("'")
-                if val:
-                    return val
+    if USER_TOKEN_FILE.is_file():
+        line = USER_TOKEN_FILE.read_text().strip().splitlines()
+        if line:
+            val = line[0].strip().strip('"').strip("'")
+            if val:
+                return val
     print(
-        "Missing AIO_TOKEN. Add it to aio-tests-cursor-skills/.env (see .env.example). "
-        "Do not commit .env.",
+        "Missing AIO token. On this Mac only: put your raw token in ~/.aio_token "
+        "(one line) or export AIO_TOKEN in your shell — not in this git repo.",
         file=sys.stderr,
     )
     sys.exit(2)

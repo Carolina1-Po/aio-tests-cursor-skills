@@ -35,18 +35,20 @@ After copying, Cursor discovers skills by the `name` field in each `SKILL.md` fr
 - **Atlassian MCP** (or equivalent) if the agent should read Jira from the ticket URL.
 - **AIO API token** per person: Jira → **AIO Tests** → gear → **My Settings** → **API Token**. Never commit tokens; do not paste them into this repository.
 
-## AIO API token (one-time, stays on your machine)
+## AIO API token (personal — never in this repo)
 
-Cursor’s shell may show `AIO_TOKEN` as **set but empty**. This repo expects a **non-empty** token in a gitignored file:
+This repo is cloned by multiple people. **Do not** store your AIO token in this project.
 
-1. `cp .env.example .env`
-2. Edit `.env` and set `AIO_TOKEN=` to your **raw** token (the same string you would put after `AioAuth ` in the `Authorization` header).
+Use **one** of these on **your machine only**:
 
-Scripts like `scripts/loka_deidentified_cases.py` load from `.env` automatically. **Do not commit `.env`.** The agent is instructed not to ask for tokens in chat when working in this repo.
+- **Environment:** `export AIO_TOKEN='…'` (raw token, same value as after `AioAuth ` in the header), e.g. in your shell profile, or  
+- **User file:** create `~/.aio_token` with **one line** (raw token only) and `chmod 600 ~/.aio_token`.
+
+Scripts such as `scripts/loka_deidentified_cases.py` read `AIO_TOKEN` first, then `~/.aio_token`.
 
 ## LOKA — Deidentified Referrals (LOKA-629 / LOKA-725)
 
-After `.env` is filled, from the repo root:
+From the repo root (with your token available as above):
 
 ```bash
 python3 scripts/loka_deidentified_cases.py
